@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Cyber-Threat Intelligence Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ AI Cyber-Threat Intelligence Portal</h1>
+            <p class="subtitle">Real-time Threat Detection & Analysis System</p>
+        </header>
+
+        <section class="ai-insights">
+            <h2>🤖 AI-Powered Insights</h2>
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <div class="insight-label">Most Active Threat</div>
+                    <div class="insight-value" id="mostActiveThreat">-</div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-label">Most Affected Region</div>
+                    <div class="insight-value" id="mostAffectedRegion">-</div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-label">Risk Level</div>
+                    <div class="insight-value" id="riskLevel">-</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <div class="stat-number" id="totalThreats">0</div>
+                <div class="stat-label">Total Threats</div>
+            </div>
+            <div class="stat-card critical">
+                <div class="stat-number" id="criticalThreats">0</div>
+                <div class="stat-label">Critical Threats</div>
+            </div>
+            <div class="stat-card high">
+                <div class="stat-number" id="highThreats">0</div>
+                <div class="stat-label">High Severity</div>
+            </div>
+            <div class="stat-card medium">
+                <div class="stat-number" id="mediumThreats">0</div>
+                <div class="stat-label">Medium Severity</div>
+            </div>
+        </section>
+
+        <section class="filters">
+            <h2>🔍 Filter & Search</h2>
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label for="searchInput">Search</label>
+                    <input type="text" id="searchInput" placeholder="Search threats...">
+                </div>
+                <div class="filter-group">
+                    <label for="categoryFilter">Category</label>
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="Ransomware">Ransomware</option>
+                        <option value="Phishing">Phishing</option>
+                        <option value="Malware">Malware</option>
+                        <option value="Data Breach">Data Breach</option>
+                        <option value="Exploit">Exploit</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="severityFilter">Severity</label>
+                    <select id="severityFilter">
+                        <option value="">All Severities</option>
+                        <option value="Critical">Critical</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="regionFilter">Region</label>
+                    <select id="regionFilter">
+                        <option value="">All Regions</option>
+                        <option value="North America">North America</option>
+                        <option value="Europe">Europe</option>
+                        <option value="Asia">Asia</option>
+                        <option value="Global">Global</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <button id="resetFilters" class="btn-reset">Reset Filters</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="charts">
+            <h2>📊 Threat Analytics</h2>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>Threats by Category</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Severity Distribution</h3>
+                    <canvas id="severityChart"></canvas>
+                </div>
+                <div class="chart-container full-width">
+                    <h3>Threat Timeline</h3>
+                    <canvas id="timelineChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="threat-list">
+            <h2>📋 Threat Intelligence Feed</h2>
+            <div class="table-container">
+                <table id="threatTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Severity</th>
+                            <th>Region</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="threatTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2024 AI Cyber-Threat Intelligence Portal | Simulated Data for Educational Purposes</p>
+        </footer>
+    </div>
+
+    <div id="threatModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div class="modal-details">
+                <div class="modal-row">
+                    <span class="modal-label">Category:</span>
+                    <span id="modalCategory" class="badge"></span>
+                </div>
+                <div class="modal-row">
+                    <span class="modal-label">Severity:</span>
+                    <span id="modalSeverity" class="badge"></span>
+                </div>
+                <div class="modal-row">
+                    <span class="modal-label">Region:</span>
+                    <span id="modalRegion"></span>
+                </div>
+                <div class="modal-row">
+                    <span class="modal-label">Date:</span>
+                    <span id="modalDate"></span>
+                </div>
+            </div>
+            <div class="modal-description">
+                <h3>Threat Description</h3>
+                <p id="modalDescription"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
